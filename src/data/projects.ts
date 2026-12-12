@@ -7,6 +7,64 @@ import type { PortfolioProject } from "@/types/portfolio";
  */
 export const projects: PortfolioProject[] = [
   {
+    id: "awsali",
+    title: "Awsali — Vehicle QR Platform",
+    categories: ["Automotive Technology", "SaaS", "E-Commerce"],
+    status: "In Development",
+    platforms: [
+      "Public Website & Guest Reporting",
+      "Flutter Mobile App",
+      "E-Commerce Store",
+      "Admin Dashboard",
+      "Sales Dashboard",
+      "NestJS API & Backend",
+    ],
+    capabilities: [
+      "QR and license plate reporting without account registration",
+      "Vehicle, sticker, report and subscription management in the owner app",
+      "Sticker orders, checkout and order tracking",
+      "Role-based access and operational dashboards",
+      "AI-assisted report moderation and generated vehicle illustrations",
+      "Background jobs for notification and image-generation workflows",
+      "Arabic and English experiences with RTL/LTR layouts and mobile theme options",
+    ],
+    architecture:
+      "A NestJS modular monolith exposes REST APIs to the Next.js web applications and Flutter mobile app. PostgreSQL and TypeORM support persistent data, while Redis and BullMQ handle background jobs. The system also integrates AI services, payment, SMS and file-storage interfaces.",
+    projectNotes:
+      "The platform is in development. Some mobile dashboard data is demonstrative and some routes are placeholders. Live payment processing, external notification delivery, protected dashboard flows and production deployment have not been independently verified.",
+    description:
+      "An integrated automotive platform combining a bilingual web experience, Flutter mobile app, e-commerce, operational dashboards and backend services for private vehicle communication and reporting.",
+    summary:
+      "Awsali connects vehicle owners with people who need to reach them without sharing personal phone numbers. Guests can submit vehicle reports through a QR sticker or plate lookup; owners manage vehicles, stickers, reports and subscriptions from the mobile app.",
+    challenge:
+      "Make it easy to reach a vehicle owner about a problem while keeping their personal phone number private and making reporting accessible from the web.",
+    solution:
+      "A connected product ecosystem: the public website supports guest reporting, the Flutter app gives owners tools to manage vehicles and stickers, and web stores and dashboards support commerce and operations.",
+    developmentProcess:
+      "Core API modules cover identity and access, vehicles, stickers, reports, notifications, subscriptions, orders, payments, files and AI workflows.",
+    technologies: [
+      "Next.js 14",
+      "React 18",
+      "TypeScript",
+      "Flutter",
+      "Dart",
+      "NestJS 11",
+      "PostgreSQL",
+      "TypeORM",
+      "Redis",
+      "BullMQ",
+      "REST APIs",
+      "OpenAI API",
+      "Socket.IO",
+      "Kashier",
+      "Tailwind CSS",
+    ],
+    image: "/projects/awsali-hero.png",
+    images: ["/projects/awsali-social-preview.jpg"],
+    liveUrl: "https://car-qr-dev.penta-k.com/",
+    featured: true,
+  },
+  {
     id: "engaz-dashboard",
     title: "Engaz Services Dashboard",
     categories: ["Web Application", "Management System"],

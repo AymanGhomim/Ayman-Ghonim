@@ -17,6 +17,11 @@ export interface PortfolioProject {
   tags?: ProjectCategory[];
   technologies?: string[];
   categories?: string[];
+  status?: string;
+  platforms?: string[];
+  capabilities?: string[];
+  architecture?: string;
+  projectNotes?: string;
   image: string;
   images?: string[];
   liveUrl?: string;

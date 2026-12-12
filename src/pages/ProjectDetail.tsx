@@ -38,6 +38,7 @@ export function ProjectDetail() {
         >
           <div className="project-detail-kicker">
             <span className="label-mono">Project {projectNumber}</span>
+            {project.status && <span className="project-detail-status">{project.status}</span>}
             {!!project.categories?.length && <span>{project.categories.join(" / ")}</span>}
           </div>
           <h1>{project.title}</h1>
@@ -84,10 +85,14 @@ export function ProjectDetail() {
 
         <div className="project-detail-layout">
           <aside className="project-detail-aside">
-            <div className="project-detail-meta-block">
+            {!!project.roles?.length && <div className="project-detail-meta-block">
               <span className="label-mono">Role</span>
-              <strong>{project.roles?.length ? project.roles.join(" × ") : "Front-End Development"}</strong>
-            </div>
+              <strong>{project.roles.join(" × ")}</strong>
+            </div>}
+            {project.status && <div className="project-detail-meta-block">
+              <span className="label-mono">Project status</span>
+              <strong>{project.status}</strong>
+            </div>}
             {!!project.technologies?.length && (
               <div className="project-detail-meta-block">
                 <span className="label-mono">Stack</span>
@@ -120,13 +125,48 @@ export function ProjectDetail() {
                 {project.results && <div><span className="label-mono">Results</span><p>{project.results}</p></div>}
               </section>
             )}
+
+            {(project.platforms?.length || project.capabilities?.length || project.projectNotes) && (
+              <section className="project-detail-ecosystem">
+                <span className="label-mono">03 / Product ecosystem</span>
+                <h2>A connected product across web, mobile and operations.</h2>
+                {!!project.platforms?.length && (
+                  <>
+                    <h3>Product surfaces</h3>
+                    <ul className="project-detail-feature-grid">
+                      {project.platforms.map((platform) => <li key={platform}>{platform}</li>)}
+                    </ul>
+                  </>
+                )}
+                {!!project.capabilities?.length && (
+                  <>
+                    <h3>Core capabilities</h3>
+                    <ul className="project-detail-capabilities">
+                      {project.capabilities.map((capability) => <li key={capability}>{capability}</li>)}
+                    </ul>
+                  </>
+                )}
+                {project.architecture && (
+                  <div className="project-detail-status-note">
+                    <span className="label-mono">Architecture</span>
+                    <p>{project.architecture}</p>
+                  </div>
+                )}
+                {project.projectNotes && (
+                  <div className="project-detail-status-note">
+                    <span className="label-mono">Implementation status</span>
+                    <p>{project.projectNotes}</p>
+                  </div>
+                )}
+              </section>
+            )}
           </div>
         </div>
 
         {!!gallery.length && (
           <section className="project-detail-gallery" aria-label={`${project.title} gallery`}>
             <div className="project-detail-section-heading">
-              <span className="label-mono">02 / Interface views</span>
+              <span className="label-mono">{project.platforms?.length ? "04 / Interface views" : "02 / Interface views"}</span>
               <span aria-hidden />
             </div>
             <div className="project-detail-gallery-grid">
