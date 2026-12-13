@@ -1,55 +1,70 @@
-import { Reveal } from "@/components/animation/Reveal";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent,
+} from "react";
 import { AboutDetails } from "@/components/about/AboutDetails";
 import { AboutHeadline } from "@/components/about/AboutHeadline";
-import { personal } from "@/data/personal";
+import { aboutCopy } from "@/data/about";
+import { currentLanguage, subscribeLanguage } from "@/i18n/localTranslation";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
-/** Editorial About section focused on Ayman's thinking and product values. */
+function tilt(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse") return;
+  const card = (event.target as Element).closest<HTMLAnchorElement>(
+    "a.bio-card",
+  );
+  if (!card) return;
+  const bounds = card.getBoundingClientRect();
+  card.style.setProperty(
+    "--tilt-y",
+    ((event.clientX - bounds.left) / bounds.width - 0.5) * 5 + "deg",
+  );
+  card.style.setProperty(
+    "--tilt-x",
+    ((event.clientY - bounds.top) / bounds.height - 0.5) * -5 + "deg",
+  );
+}
+
 export function About() {
+  const language = useSyncExternalStore(
+    subscribeLanguage,
+    currentLanguage,
+    () => "en" as const,
+  );
+  const copy = aboutCopy[language];
+  const canTilt = useMediaQuery(
+    "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
+  );
+  const section = useRef<HTMLElement>(null);
+  const [load, setLoad] = useState(false);
+  useEffect(() => {
+    const el = section.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setLoad(true);
+        observer.disconnect();
+      },
+      { rootMargin: "160px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <section id="about" className="about-editorial section-y relative overflow-hidden">
-      <div className="about-grid" aria-hidden />
-      <span className="about-editorial-mark" aria-hidden>A.G.</span>
-
-      <div className="container-x relative z-10">
-        <Reveal>
-          <p className="label-mono flex items-center gap-3">
-            <span className="text-[var(--accent-from)]">01</span>
-            <span aria-hidden className="h-px w-10 bg-[var(--border-hover)]" />
-            <span>About</span>
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid items-start gap-14 lg:mt-16 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)] lg:gap-[clamp(4rem,8vw,9rem)]">
-          <AboutHeadline />
-
-          <div className="min-w-0 lg:pt-1">
-            <Reveal delay={0.12}>
-              <p className="font-display max-w-2xl text-[clamp(1.45rem,2.6vw,2.45rem)] font-medium leading-[1.18] tracking-[-0.025em] text-[var(--text-primary)]">
-                I care about clarity, consistency and the small details that make digital products feel{" "}
-                <span className="text-[var(--accent-from)]">complete.</span>
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div className="mt-8 max-w-2xl space-y-4 text-[0.98rem] leading-7 text-[var(--text-secondary)] sm:text-[1.02rem]">
-                {personal.about.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </Reveal>
-
-            <AboutDetails />
-          </div>
-        </div>
-
-        <Reveal delay={0.15} className="mt-20 sm:mt-24 lg:mt-28">
-          <div className="about-principle">
-            <p className="label-mono">Personal principle</p>
-            <blockquote className="font-display">
-              Clear decisions. Thoughtful details. Experiences that feel natural.
-            </blockquote>
-          </div>
-        </Reveal>
+    <section
+      ref={section}
+      id="about"
+      className={load ? "about-in-view" : undefined}
+      aria-labelledby="about-title"
+      data-localized=""
+      onPointerMove={canTilt ? tilt : undefined}
+    >
+      <div className="container-x">
+        <AboutHeadline copy={copy} />
+        <AboutDetails copy={copy} language={language} load={load} />
       </div>
     </section>
   );

@@ -1,12 +1,47 @@
-import path from "path"
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
-import { inspectAttr } from 'kimi-plugin-inspect-react'
+import path from "path";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import { createServer } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: './',
-  plugins: [inspectAttr(), react()],
+  base: "/",
+  plugins: [
+    react(),
+    {
+      name: "portfolio-html",
+      apply: "build",
+      async transformIndexHtml(html, ctx) {
+        const server = await createServer({
+          configFile: false,
+          server: { middlewareMode: true, hmr: false, watch: null },
+          appType: "custom",
+          resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+          esbuild: { jsx: "automatic" },
+          optimizeDeps: { noDiscovery: true },
+        });
+        try {
+          const { render } = await server.ssrLoadModule("/src/prerender.tsx");
+          // Inline the entry stylesheet to avoid a render-blocking round trip.
+          const page = html.replace(
+            /<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g,
+            (tag, file) => {
+              const asset = ctx.bundle?.[file];
+              return asset?.type === "asset"
+                ? "<style>" + asset.source + "</style>"
+                : tag;
+            },
+          );
+          return page.replace(
+            '<div id="root"></div>',
+            () => '<div id="root">' + render() + "</div>",
+          );
+        } finally {
+          await server.close();
+        }
+      },
+    },
+  ],
   server: {
     port: 3000,
     // Windows can report EBUSY for native watchers on binary assets in public/.
@@ -29,7 +64,7 @@ export default defineConfig({
           const normalizedId = id.replaceAll("\\", "/");
           if (!normalizedId.includes("/node_modules/")) return undefined;
 
-          if (normalizedId.includes("/framer-motion/") || normalizedId.includes("/lenis/")) {
+          if (normalizedId.includes("/framer-motion/")) {
             return "animation-vendor";
           }
           if (normalizedId.includes("/lucide-react/")) return "icons-vendor";

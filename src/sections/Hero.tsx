@@ -1,38 +1,46 @@
-import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { HeroContent } from "@/components/hero/HeroContent";
-import { HeroLaptop } from "@/components/hero/HeroLaptop";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-
+import { HeroContent, HeroSocial } from "@/components/hero/HeroContent";
+import { HeroPortrait, TechnologyStack } from "@/components/hero/HeroPortrait";
+import { useEffect, useRef } from "react";
 export function Hero() {
-  const reducedMotion = useReducedMotion();
-
+  const hero = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = hero.current!;
+    const observer = new IntersectionObserver(([entry]) =>
+      el.classList.toggle("offscreen", !entry.isIntersecting),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <section id="top" className="hero-premium relative flex min-h-[100svh] items-center overflow-hidden">
+    <section
+      ref={hero}
+      id="top"
+      className="hero-premium relative flex min-h-[100svh] items-center overflow-hidden"
+    >
       <div className="hero-backdrop" aria-hidden />
-      <div className="hero-laptop-glow" aria-hidden />
+      <div className="hero-light" aria-hidden />
 
-      <div className="container-x relative z-10 grid items-center gap-14 pb-20 pt-32 lg:grid-cols-[0.94fr_1.06fr] lg:gap-6 lg:pb-16 lg:pt-24">
+      <div className="container-x hero-layout relative z-10 grid items-center gap-10 pb-20 pt-32 lg:grid-cols-[0.95fr_1.05fr] lg:gap-6 lg:pb-16 lg:pt-28">
         <HeroContent />
-        <HeroLaptop />
+        <HeroPortrait />
+        <div className="hero-mobile-social hero-social-row">
+          <HeroSocial />
+        </div>
+        <TechnologyStack />
       </div>
 
-      <motion.a
+      <a
         href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.7 }}
+
         className="hero-scroll-hint"
         aria-label="Scroll to the about section"
       >
-        <span>Scroll</span>
-        <motion.span
-          animate={reducedMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.9, ease: "easeInOut" }}
-        >
+        <span>Scroll Down</span>
+        <span>
           <ArrowDown size={13} />
-        </motion.span>
-      </motion.a>
+        </span>
+      </a>
     </section>
   );
 }

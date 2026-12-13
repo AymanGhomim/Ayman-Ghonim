@@ -1,3 +1,4 @@
+import "./detail.css";
 import { useEffect } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { motion } from "framer-motion";

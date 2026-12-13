@@ -63,13 +63,6 @@ export interface EducationItem {
   topics?: string[];
 }
 
-export interface SkillGroup {
-  id: string;
-  title: string;
-  side: "design" | "development" | "tools";
-  skills: string[];
-}
-
 export interface ServiceItem {
   id: string;
   title: string;

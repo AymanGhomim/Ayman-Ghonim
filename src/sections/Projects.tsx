@@ -11,6 +11,19 @@ type ProjectFilter = (typeof projectFilters)[number];
 
 function ProjectCarousel({ projects }: { projects: PortfolioProject[] }) {
   const reducedMotion = useReducedMotion();
+  // Preserve slide widths and crawlable links while the carousel is distant.
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    const track = document.getElementById("projects-carousel-track");
+    if (!track) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      observer.disconnect();
+    }, { rootMargin: "1000px" });
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
   const loop = projects.length > 2;
   const [viewportRef, api] = useEmblaCarousel({
     align: "center",
@@ -71,7 +84,9 @@ function ProjectCarousel({ projects }: { projects: PortfolioProject[] }) {
                 aria-roledescription="slide" aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
                 inert={!active && !previous && !next}>
                 <div className="projects-carousel-card-layer" inert={!active}>
-                  <ProjectCard project={project} index={index} priority={index < 2 || index === projects.length - 1} />
+                  {nearby || active || previous || next
+                    ? <ProjectCard project={project} index={index} />
+                    : <a href={`/projects/${project.id}`}>{project.title}</a>}
                 </div>
                 {!active && (previous || next) && (
                   <button type="button" className="projects-carousel-preview-control"

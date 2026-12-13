@@ -1,74 +1,88 @@
-import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
+import {
+  ArrowUpRight,
+  Download,
+  Monitor,
+  Smartphone,
+  PenTool,
+} from "lucide-react";
 import { Magnetic } from "@/components/animation/Magnetic";
-import { TypewriterTitle } from "./TypewriterTitle";
 import { personal } from "@/data/personal";
 import { socialLinks } from "@/data/social";
 import { SocialIcon } from "@/components/social/SocialIcon";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+const areas = [
+  { label: "Web Development", Icon: Monitor },
+  { label: "Mobile Development", Icon: Smartphone },
+  { label: "UI/UX Design", Icon: PenTool },
+];
 
 export function HeroContent() {
   return (
     <div className="hero-content relative z-10">
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.15, ease }}
-        className="hero-status"
-      >
-        <span className="hero-status-dot" aria-hidden />
-        Available for freelance
-      </motion.div>
+      <p className="hero-name">
+        Hi, I’m <span>{personal.name}</span>
+      </p>
 
-      <motion.p
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, delay: 0.2, ease }}
-        className="hero-name mt-7"
-      >
-        {personal.name}
-      </motion.p>
+      <div>
+        <h1 className="hero-title">
+          {personal.title}
+          <span className="hero-title-period">.</span>
+        </h1>
+      </div>
 
-      <TypewriterTitle />
+      <p className="hero-secondary-title mt-3">Design. Develop. Innovate.</p>
 
-      <motion.p
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.48, ease }}
-        className="hero-description mt-7"
-      >
-        {personal.tagline}
-      </motion.p>
+      <p className="hero-description mt-5">{personal.tagline}</p>
 
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.58, ease }}
-        className="mt-9 flex flex-wrap items-center gap-3"
-      >
-        <Magnetic strength={0.18}>
+      <ul className="hero-expertise-list mt-6" aria-label="Areas of expertise">
+        {areas.map(({ label, Icon }) => (
+          <li key={label}>
+            <Icon size={15} aria-hidden />
+            {label}
+          </li>
+        ))}
+      </ul>
+
+      <div className="hero-actions mt-8 flex flex-wrap items-center gap-3">
+        <Magnetic strength={0.14}>
           <a href="#work" className="hero-btn-primary group">
-            View Projects
-            <ArrowDownRight size={17} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            View My Work{" "}
+            <ArrowUpRight
+              size={17}
+              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            />
           </a>
         </Magnetic>
-        <Magnetic strength={0.18}>
-          <a href="#contact" className="hero-btn-secondary group">
-            Contact Me
-            <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <Magnetic strength={0.14}>
+          <a
+            href={personal.cvUrl}
+            download
+            className="hero-btn-secondary group"
+          >
+            <Download size={16} /> Download CV
           </a>
         </Magnetic>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.72 }}
-        className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
+      <div className="hero-social-row mt-8">
+        <HeroSocial />
+      </div>
+    </div>
+  );
+}
+
+export function HeroSocial() {
+  return (
+    <>
+      {" "}
+      <span className="hero-social-caption">Find me on</span>
+      <ul
+        className="hero-social-icons flex items-center gap-2"
+        aria-label="Professional social profiles"
       >
-        <ul className="hero-social-icons flex flex-wrap items-center gap-2" aria-label="Social profiles">
-          {socialLinks.map((link) => (
+        {socialLinks
+          .filter((link) => link.id === "github" || link.id === "linkedin")
+          .map((link) => (
             <li key={link.id}>
               <a
                 href={link.url}
@@ -78,17 +92,15 @@ export function HeroContent() {
                 className="hero-social-icon"
               >
                 <SocialIcon id={link.id} />
-                <span className="sr-only">{link.label}</span>
               </a>
             </li>
           ))}
-        </ul>
-        <span className="hidden h-4 w-px bg-[var(--border)] sm:block" aria-hidden />
-        <a href={personal.cvUrl} download className="hero-social-link inline-flex items-center gap-2">
-          <Download size={13} />
-          Résumé
-        </a>
-      </motion.div>
-    </div>
+        <li>
+          <a href={`mailto:${personal.email}`} className="hero-social-email">
+            Email <ArrowUpRight size={13} />
+          </a>
+        </li>
+      </ul>
+    </>
   );
 }

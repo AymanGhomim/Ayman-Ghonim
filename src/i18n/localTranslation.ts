@@ -4,6 +4,25 @@ const translations: Record<string, string> = {
   "I also have foundational knowledge of backend development with Node.js, gained through a 120-hour training program at SEE Academy focused on server-side applications.": "لدي أيضًا معرفة بأساسيات تطوير الباك إند باستخدام Node.js، اكتسبتها من تدريب لمدة 120 ساعة في SEE Academy ركّز على بناء تطبيقات من جهة الخادم.",
   "Node.js Fundamentals": "أساسيات Node.js",
   "Backend Development Basics": "أساسيات تطوير الباك إند",
+  Home: "الرئيسية",
+  Projects: "المشاريع",
+  "Hi, I’m": "مرحبًا، أنا",
+  "Ayman Ghonim": "أيمن غنيم",
+  "Software Engineer": "مهندس برمجيات",
+  "Design. Develop. Innovate.": "تصميم. تطوير. ابتكار.",
+  "I engineer scalable web and mobile applications, combining modern technologies with intuitive design to build exceptional digital experiences.": "أطوّر تطبيقات ويب وهواتف قابلة للتوسع، وأجمع بين التقنيات الحديثة والتصميم سهل الاستخدام لبناء تجارب رقمية مميزة.",
+  "Web Development": "تطوير الويب",
+  "Mobile Development": "تطوير تطبيقات الهاتف",
+  "Web Engineering": "هندسة الويب",
+  "View My Work": "شاهد أعمالي",
+  "Download CV": "تحميل السيرة الذاتية",
+  "Find me on": "حساباتي",
+  "My Tech Stack": "التقنيات التي أستخدمها",
+  "+ More": "المزيد",
+  "Scroll Down": "مرّر لأسفل",
+  "Software Engineering / Web & Mobile Products": "هندسة البرمجيات / منتجات الويب والهاتف",
+  "Software Engineer · Web, Mobile & Product Design": "مهندس برمجيات · الويب والهاتف وتصميم المنتجات",
+  "I'm Ayman Ghonim, a Software Engineer based in Cairo, Egypt. I build digital products across web and mobile, from responsive interfaces through API integration and server-side foundations.": "أنا أيمن غنيم، مهندس برمجيات مقيم في القاهرة، مصر. أبني منتجات رقمية للويب والهاتف، من الواجهات المتجاوبة إلى ربط واجهات البرمجة وتطوير الخوادم.",
   About: "نبذة عني",
   Expertise: "الخبرات",
   Work: "الأعمال",
@@ -31,9 +50,6 @@ const translations: Record<string, string> = {
   "complete.": "متكاملة.",
   Design: "التصميم",
   Development: "التطوير",
-  "I shape the experience.": "أصمم التجربة.",
-  "I bring it to life.": "أحوّلها إلى واقع.",
-  "Supporting stack": "التقنيات المساندة",
   Services: "الخدمات",
   "Have a product in mind?": "لديك فكرة لمنتج؟",
   "Let’s build it together.": "لنبنها معًا.",
@@ -200,11 +216,8 @@ const translations: Record<string, string> = {
   details: "التفاصيل",
   between: "بين",
   "idea and execution.": "الفكرة والتنفيذ.",
-  "Design thinking.": "تفكير تصميمي.",
   Production: "إنتاج",
   "code.": "الكود.",
-  "I understand the problem, organize the journey and turn ideas into clear, responsive interfaces.": "أفهم المشكلة، وأنظم رحلة المستخدم، وأحوّل الأفكار إلى واجهات واضحة ومتجاوبة.",
-  "I translate the design into maintainable frontend code with reliable state, APIs and responsive behavior.": "أحوّل التصميم إلى كود واجهة أمامية قابل للصيانة، مع إدارة حالة موثوقة وواجهات برمجية وسلوك متجاوب.",
   "Drag in any direction": "اسحب في أي اتجاه",
   Discover: "اكتشاف",
   Define: "تحديد",
@@ -224,7 +237,6 @@ const translations: Record<string, string> = {
   "On the backend, I have foundational Node.js training from a 120-hour SEE Academy program focused on server-side applications. I use that foundation alongside REST API integration to connect complete product experiences.": "في الواجهات الخلفية، لدي أساسيات Node.js من برنامج تدريبي لمدة 120 ساعة في أكاديمية SEE ركّز على تطبيقات الخادم. أستفيد من هذه المعرفة إلى جانب ربط REST API لبناء تجربة منتج متكاملة.",
   "My approach is grounded in clarity, consistency and careful attention to responsive behavior, performance and the details people notice while using a product.": "منهجي يعتمد على الوضوح والاتساق والاهتمام الدقيق بالتجاوب والأداء والتفاصيل التي يلاحظها المستخدم أثناء استخدام المنتج.",
   "I’m Ayman Ghonim — a Full-Stack Developer and UI/UX Designer who shapes responsive interfaces, connects them to APIs and builds a strong foundation in backend development with Node.js.": "أنا أيمن غنيم — مطور Full-Stack ومصمم UI/UX، أعمل على تشكيل واجهات متجاوبة وربطها بواجهات API وبناء أساس قوي في تطوير الخوادم باستخدام Node.js.",
-  "I design and build across the stack—from responsive React interfaces to API integration and Node.js backend foundations.": "أصمم وأطوّر عبر أجزاء التطبيق المختلفة، من واجهات React المتجاوبة إلى ربط API وأساسيات الخوادم باستخدام Node.js.",
   "Building responsive React interfaces and shaping UI/UX for digital products, while collaborating with design and back-end teams to connect API-driven features into clear, user-focused experiences.": "أبني واجهات React متجاوبة وأصمم تجارب المستخدم للمنتجات الرقمية، وأتعاون مع فرق التصميم والخلفية لربط الميزات المعتمدة على API ضمن تجارب واضحة تركز على المستخدم.",
   "Taking freelance products from user flows and UI/UX design through responsive React implementation, REST API integration and polished delivery; applying Node.js backend foundations where the project requires server-side work.": "أتابع مشاريع العمل الحر من تدفقات المستخدم وتصميم UI/UX إلى تنفيذ React المتجاوب وربط REST API والتسليم النهائي، مع تطبيق أساسيات Node.js عند الحاجة إلى تطوير جانب الخادم.",
   "Iâ€™m Ayman Ghonim â€” I work at the intersection of design and development, turning ideas into polished, responsive products with React, Next.js and a strong UI/UX mindset.": "أنا أيمن غنيم — أعمل عند تقاطع التصميم والتطوير، وأحوّل الأفكار إلى منتجات متقنة ومتجاوبة باستخدام React وNext.js وعقلية قوية في UI/UX.",
@@ -322,31 +334,56 @@ const translations: Record<string, string> = {
   "Awsali — Vehicle QR Platform": "أوصلي — منصة QR للمركبات",
 };
 
+// Leave server-rendered text intact until React owns the corresponding DOM.
+const ready=new WeakSet<Element>()
+export function markTranslatedRegionReady(selector:string){
+ document.querySelectorAll(selector).forEach(root=>ready.add(root))
+ if(document.documentElement.lang==="ar")applyLocalLanguage("ar")
+}
+function pending(element:Element|null){
+  if (element?.closest("[data-localized]")) return true;
+const region=element?.closest("main>section:not(#top), footer")
+return region&&!ready.has(region)
+}
 const originalText = new WeakMap<Text, string>();
 const originalAttributes = new WeakMap<Element, Map<string, string>>();
 
+const phrases=Object.entries(translations).sort(([a],[b])=>b.length-a.length)
 function translateText(value: string, language: SiteLanguage) {
   const trimmed = value.trim();
   if (!trimmed || language === "en") return value;
-  return Object.entries(translations)
-    .sort(([first], [second]) => second.length - first.length)
+  if (translations[trimmed]) return value.replace(trimmed, translations[trimmed]);
+  return phrases
     .reduce((result, [english, arabic]) => result.split(english).join(arabic), value);
 }
 
+export function subscribeLanguage(listener: () => void) {
+  document.addEventListener("portfolio:language", listener);
+  return () => document.removeEventListener("portfolio:language", listener);
+}
+
+export function currentLanguage(): SiteLanguage {
+  return document.documentElement.lang === "ar" ? "ar" : "en";
+}
+
 export function applyLocalLanguage(language: SiteLanguage) {
+  const changed = language !== currentLanguage();
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
+  if (changed) document.dispatchEvent(new Event("portfolio:language"));
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node = walker.nextNode() as Text | null;
   while (node) {
+    if (pending(node.parentElement)||node.parentElement?.closest("code")) {node = walker.nextNode() as Text | null; continue;}
     if (!originalText.has(node)) originalText.set(node, node.nodeValue ?? "");
-    node.nodeValue = translateText(originalText.get(node) ?? "", language);
+    const value=translateText(originalText.get(node) ?? "",language); if(node.nodeValue!==value)node.nodeValue=value;
     node = walker.nextNode() as Text | null;
   }
 
   const translatableAttributes = ["placeholder", "aria-label", "title"];
   document.querySelectorAll<HTMLElement>("[placeholder], [aria-label], [title]").forEach((element) => {
+    if(pending(element))return;
     let saved = originalAttributes.get(element);
     if (!saved) {
       saved = new Map();

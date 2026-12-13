@@ -1,66 +1,89 @@
-import Lenis from "lenis";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense, type ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { Cursor } from "@/components/ui/Cursor";
+const Cursor = lazy(() =>
+  import("./components/ui/Cursor").then((m) => ({ default: m.Cursor })),
+);
 import { Hero } from "@/sections/Hero";
-import { About } from "@/sections/About";
-import { Expertise } from "@/sections/Expertise";
-import { Projects } from "@/sections/Projects";
-import { Experience, Education } from "@/sections/Journey";
-import { Services, Process } from "@/sections/Services";
-import { Contact } from "@/sections/Contact";
-import { Certificates } from "@/sections/Certificates";
-import { projects } from "@/data/projects";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useIsMobile } from "@/hooks/useMediaQuery";
-import { ProjectDetail } from "@/pages/ProjectDetail";
+import { useFinePointer } from "@/hooks/useMediaQuery";
+// Server HTML already contains every anchor. Hydrate on approach, direct
+// navigation or keyboard use. Client-only routes must mount immediately.
+function whenNeeded(selector: string) {
+  const target = document.querySelector(selector);
+  if (!target || location.hash || !("IntersectionObserver" in window))
+    return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    const events = [
+      "keydown",
+      "pointerdown",
+      "focusin",
+      "hashchange",
+      "scroll",
+    ];
+    const start = () => {
+      observer.disconnect();
+      for (const event of events) window.removeEventListener(event, start);
+      resolve();
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) start();
+      },
+      { rootMargin: "120px" },
+    );
+    observer.observe(target);
+    for (const event of events)
+      window.addEventListener(event, start, { passive: true });
+  });
+}
+const Sections = lazy(async () => {
+  await whenNeeded("#about");
+  return import("./Sections");
+});
+const Footer = lazy(async () => {
+  await whenNeeded("footer");
+  return { default: (await import("./components/layout/Footer")).Footer };
+});
+const ProjectDetail = lazy(() =>
+  import("./pages/ProjectDetail").then((m) => ({ default: m.ProjectDetail })),
+);
 
-export default function App() {
+function PointerEffects() {
   const reduced = useReducedMotion();
-  const isMobile = useIsMobile();
+  const fine = useFinePointer();
 
-  // Lenis smooth scroll — skipped for reduced motion; lighter on mobile
+  // Native smooth scrolling on touch devices.
   useEffect(() => {
-    if (reduced) return;
-    const lenis = new Lenis({
-      duration: isMobile ? 0.9 : 1.15,
-      smoothWheel: true,
-      touchMultiplier: 1.4,
+    if (reduced || !fine) return;
+    let disposed = false;
+    let stop: (() => void) | undefined;
+    void import("./lib/smoothScroll").then(({ smoothScroll }) => {
+      if (!disposed) stop = smoothScroll();
     });
-
-    // Keep anchor navigation working with Lenis
-    const onClick = (e: Event) => {
-      const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
-      if (!anchor) return;
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      lenis.scrollTo(target as HTMLElement, { offset: -70 });
-    };
-    document.addEventListener("click", onClick);
-
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-
     return () => {
-      cancelAnimationFrame(raf);
-      document.removeEventListener("click", onClick);
-      lenis.destroy();
+      disposed = true;
+      stop?.();
     };
-  }, [reduced, isMobile]);
+  }, [reduced, fine]);
 
+  return fine && !reduced ? (
+    <Suspense>
+      <Cursor />
+    </Suspense>
+  ) : null;
+}
+export default function App({
+  sections,
+  footer,
+}: {
+  sections?: ReactNode;
+  footer?: ReactNode;
+}) {
   return (
     <div className="bg-noise relative min-h-screen">
-      <Cursor />
+      <PointerEffects />
       <ScrollProgress />
       <Navbar />
       <main>
@@ -70,23 +93,22 @@ export default function App() {
             element={
               <>
                 <Hero />
-                <About />
-                <Expertise />
-                <Projects projects={projects} />
-                <Experience />
-                <Education />
-                <Certificates />
-                <Services />
-                <Process />
-                <Contact />
+                <Suspense>{sections ?? <Sections />}</Suspense>
               </>
             }
           />
-          <Route path="/projects/:projectId" element={<ProjectDetail />} />
+          <Route
+            path="/projects/:projectId"
+            element={
+              <Suspense>
+                <ProjectDetail />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
-      <Footer />
+      <Suspense>{footer ?? <Footer />}</Suspense>
     </div>
   );
 }

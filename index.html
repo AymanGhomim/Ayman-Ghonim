@@ -3,50 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ayman Ghonim — Full-Stack Developer × UI/UX Designer</title>
+    <title>Ayman Ghonim — Software Engineer</title>
     <meta
       name="description"
-      content="Ayman Ghonim is a Full-Stack Developer and UI/UX Designer in Cairo, Egypt, building responsive products with React, Next.js, TypeScript, REST API integration and Node.js backend foundations."
+      content="Ayman Ghonim is a Software Engineer specializing in scalable web applications, mobile application development, and intuitive digital product design."
     />
     <meta
       name="keywords"
-      content="Ayman Ghonim, Full-Stack Developer, UI/UX Designer, React, Next.js, TypeScript, Web Development, Figma, Portfolio"
+      content="Ayman Ghonim, Software Engineer, Web Developer, Mobile Application Developer, Flutter Developer, UI/UX Designer, Portfolio"
     />
     <meta name="author" content="Ayman Ghonim" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#082B22" />
+    <meta name="theme-color" content="#08090D" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ayman Ghonim — Full-Stack Developer × UI/UX Designer" />
+    <meta property="og:title" content="Ayman Ghonim — Software Engineer" />
     <meta
       property="og:description"
-      content="I design digital experiences and bring them to life with code. Selected work, services and process."
+      content="Ayman Ghonim is a Software Engineer building scalable web and mobile applications and intuitive digital products."
     />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Ayman Ghonim — Full-Stack Developer × UI/UX Designer" />
+    <meta name="twitter:title" content="Ayman Ghonim — Software Engineer" />
     <meta
       name="twitter:description"
-      content="I design digital experiences and bring them to life with code."
+      content="A Software Engineer building scalable web and mobile applications and intuitive digital products."
     />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-
+    <link rel="preload" as="font" href="/fonts/space-grotesk.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="font" href="/fonts/inter.woff2" type="font/woff2" crossorigin />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ayman Ghonim",
-        "jobTitle": "Full-Stack Developer & UI/UX Designer",
+        "jobTitle": "Software Engineer",
         "email": "mailto:aghonim133@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -54,7 +49,7 @@
           "addressRegion": "Cairo",
           "addressCountry": "Egypt"
         },
-        "url": "https://my-portoflio-neon.vercel.app/",
+        "url": "https://aymanghonim.vercel.app/",
         "sameAs": [
           "https://github.com/AymanGhomim",
           "https://www.linkedin.com/in/aymanghonim200/"
@@ -63,6 +58,23 @@
     </script>
   </head>
   <body>
+    <script>
+      if (location.pathname !== "/") document.documentElement.classList.add("detail-entry")
+      else if (!location.hash) {
+        const root = document.documentElement
+        root.classList.add("defer-layout")
+        function revealPage() {
+          root.classList.remove("defer-layout")
+          for (const event of events) window.removeEventListener(event, revealPage, true)
+        }
+        const events = ["scroll","focusin","click","hashchange","beforeprint"]
+        for (const event of events) window.addEventListener(event, revealPage, {capture:true, passive:true})
+      }
+      try { if (localStorage.getItem("portfolio-theme") === "light") {
+        document.documentElement.classList.remove("dark")
+        document.documentElement.dataset.theme = "light"
+      } } catch {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

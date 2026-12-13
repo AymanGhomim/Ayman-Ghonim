@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 224" fill="none">
+<defs>
+<linearGradient id="side">
+<stop stop-color="#ac38ff"/><stop offset=".03" stop-color="#661ace"/><stop offset=".19" stop-color="#42108c"/><stop offset=".45" stop-color="#230858"/><stop offset=".5" stop-color="#430ba8"/><stop offset=".57" stop-color="#200755"/><stop offset=".88" stop-color="#390f8f"/><stop offset=".98" stop-color="#6b20e8"/><stop offset="1" stop-color="#b14cff"/>
+</linearGradient>
+<linearGradient id="rim" x2="0" y2="1">
+<stop stop-color="#fff"/><stop offset=".4" stop-color="#efaaff"/><stop offset=".75" stop-color="#b049ff"/><stop offset="1" stop-color="#fff"/>
+</linearGradient>
+<radialGradient id="top" cx=".6" cy=".55" r=".64">
+<stop stop-color="#4511af"/><stop offset=".46" stop-color="#702ee5"/><stop offset=".8" stop-color="#b074ff"/><stop offset=".94" stop-color="#edc3ff"/><stop offset="1" stop-color="white"/>
+</radialGradient>
+<radialGradient id="light" cx=".5" cy="1" r=".53">
+<stop stop-color="white"/><stop offset=".09" stop-color="#ee98ff"/><stop offset=".35" stop-color="#a323ff" stop-opacity=".8"/><stop offset="1" stop-color="#641cfd" stop-opacity="0"/>
+</radialGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+<path id="body" d="M8 62 Q8 55 16 51 L103 8 Q110 4 117 8 L204 51 Q212 55 212 62 V157 Q212 165 204 169 L118 214 Q110 218 102 214 L16 169 Q8 165 8 157Z"/>
+<path id="cap" d="M11 55 Q12 53 17 50 L103 8 Q110 4 117 8 L203 50 Q215 56 203 62 L117 105 Q110 109 103 105 L17 62 Q8 58 11 55Z"/>
+<path id="code" d="M91 44 75 54 91 63 M117 36 103 72 M129 44 145 54 129 63"/>
+</defs>
+<use href="#body" fill="url(#side)" stroke="url(#rim)" stroke-width="2"/>
+<use href="#body" fill="url(#light)"/>
+<use href="#body" stroke="#df65ff" stroke-width="5" filter="url(#soft)"/>
+<path d="M110 106V215" stroke="url(#rim)" stroke-width="2" opacity=".85"/>
+<use href="#cap" stroke="#ff73ff" stroke-width="8" filter="url(#soft)"/>
+<use href="#cap" fill="url(#top)" stroke="#ffe3ff" stroke-width="2"/>
+<path d="M18 52 101 11 58 78Z" fill="#fff" opacity=".16"/>
+<use href="#code" stroke="#efabff" stroke-width="9" filter="url(#soft)"/>
+<use href="#code" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

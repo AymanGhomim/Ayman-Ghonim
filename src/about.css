@@ -1,0 +1,658 @@
+#about {
+  --rim: rgb(var(--accent-rgb)/0.54);
+  --tint: rgb(var(--accent-rgb)/0.16);
+  --bloom: color-mix(in srgb, var(--violet) 46%, transparent);
+  --detail: color-mix(in srgb, var(--text-primary) 65%, var(--text-secondary));
+  --inset: clamp(20px, 2vw, 32px);
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(24px, 2.3vw, 46px) clamp(48px, 5vw, 92px);
+  background:
+    radial-gradient(ellipse at 75% 35%, var(--tint), transparent 53%),
+    linear-gradient(var(--bg), var(--bg-soft) 65%, var(--bg));
+}
+html[data-theme="light"] #about {
+  --rim: rgb(var(--accent-rgb)/0.32);
+  --tint: rgb(var(--accent-rgb)/0.085);
+  --bloom: rgb(var(--accent-rgb)/0.22);
+  --detail: var(--text-secondary);
+}
+#about .container-x {
+  max-width: 1450px;
+  padding-inline: var(--gutter);
+}
+.about-intro {
+  position: relative;
+  padding-inline-start: 1.35%;
+  margin-bottom: clamp(24px, 2vw, 36px);
+}
+.about-intro:before,
+.bio-card:before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: -1;
+}
+.about-intro:before {
+  width: 44%;
+  aspect-ratio: 1;
+  inset-inline-end: -4%;
+  top: 18%;
+  background: radial-gradient(ellipse at top, var(--tint), transparent 40%);
+  box-shadow:
+    0 -1px 1px var(--accent-from),
+    0 -7px 30px var(--bloom),
+    inset 0 6px 16px var(--tint);
+  mask-image: radial-gradient(ellipse 42% 24% at 53% 0%, black, transparent);
+  rotate: 7deg;
+}
+.about-label {
+  display: flex;
+  gap: 0.42em;
+  align-items: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+}
+.about-label span,
+.bio-icon,
+.bio-identity li > * {
+  color: var(--accent-from);
+}
+.about-label:after {
+  content: "";
+  width: 4.2rem;
+  height: 1px;
+  background: var(--accent-from);
+  margin-inline-start: 0.7rem;
+}
+.about-intro h2,
+.about-subtitle,
+.bio-card h3 {
+  font: 700 clamp(1.3rem, 1.72vw, 1.65rem)/1.12 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.about-intro h2 {
+  margin-block: 0.26em 0.09em;
+  font-size: clamp(2.65rem, 4.5vw, 4.5rem);
+  letter-spacing: -0.05em;
+}
+.about-subtitle {
+  font-size: clamp(1.65rem, 2.55vw, 2.55rem);
+  color: var(--accent-from);
+  background: linear-gradient(
+    105deg,
+    var(--accent-from),
+    color-mix(in srgb, var(--accent-from), var(--violet) 39%),
+    var(--accent-to)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.about-summary {
+  max-width: 56ch;
+  color: var(--detail);
+  margin-top: 0.75em;
+  font-size: clamp(1rem, 1.22vw, 1.18rem);
+  line-height: 1.48;
+}
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 1.25vw, 22px);
+}
+.bio-card {
+  --corner: var(--bloom);
+  grid-column: span 4;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: var(--inset);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(
+        ellipse 64% 85% at 102% 114%,
+        var(--corner),
+        transparent 76%
+      )
+      padding-box,
+    radial-gradient(ellipse at 0 0, var(--tint), transparent 58%) padding-box,
+    linear-gradient(142deg, var(--surface), var(--bg-soft) 65%) padding-box,
+    linear-gradient(
+        135deg,
+        var(--accent-to),
+        var(--rim) 18%,
+        var(--border) 64%,
+        var(--rim)
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px var(--surface-glass),
+    0 12px 28px -21px var(--bloom);
+}
+.bio-card p {
+  font-size: clamp(0.91rem, 1.08vw, 1.06rem);
+  line-height: 1.47;
+  margin-top: 0.55em;
+  color: var(--detail);
+}
+.about-art {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 9px 10px var(--bloom));
+}
+.about-art:not([src]) {
+  visibility: hidden;
+}
+.bio-badge,
+.about-arrow,
+.bio-identity li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rim);
+  background: linear-gradient(135deg, var(--tint), var(--surface-glass));
+  box-shadow: inset 0 1px 2px var(--tint);
+}
+.bio-badge {
+  width: clamp(48px, 4.25vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: linear-gradient(135deg, var(--bloom), var(--tint) 80%);
+  box-shadow:
+    inset 0 0 12px var(--bloom),
+    0 6px 20px var(--tint);
+}
+.bio-badge svg {
+  width: 57%;
+  height: auto;
+  stroke-width: 1.6;
+}
+.bio-identity {
+  grid-column: span 8;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 30%;
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(14px, 1.55vw, 26px);
+  align-items: start;
+}
+.bio-identity .bio-badge {
+  grid-row: 1/3;
+}
+.bio-identity h3 {
+  grid-column: 2;
+  margin-top: 0.23em;
+  font-size: clamp(1.55rem, 2.05vw, 2rem);
+}
+.bio-identity p {
+  grid-column: 2;
+  font-size: clamp(0.96rem, 1.17vw, 1.12rem);
+  max-width: 42ch;
+}
+.bio-identity .about-art {
+  grid-area: 1/3/3/4;
+  align-self: center;
+  width: 100%;
+  height: 100%;
+  max-height: clamp(152px, 13vw, 205px);
+}
+.bio-identity ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1vw, 16px);
+  grid-column: 1/-1;
+  margin-top: 1rem;
+}
+.bio-identity li {
+  font-size: clamp(0.76rem, 0.92vw, 0.91rem);
+  gap: 0.65em;
+  border-radius: 99px;
+  padding: 0.52em 1.05em;
+  font-weight: 500;
+}
+.bio-identity li svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+.bio-identity:before,
+.bio-work:before,
+.bio-education:before {
+  width: 65%;
+  aspect-ratio: 1.75;
+  inset-inline-end: -32%;
+  bottom: -60%;
+  box-shadow:
+    0 -2px 15px var(--bloom),
+    inset 0 7px 32px var(--bloom);
+  background: linear-gradient(var(--tint), transparent);
+  rotate: -24deg;
+}
+.bio-engineering {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 1rem;
+  background-color: var(--surface);
+}
+.bio-engineering .about-art {
+  height: clamp(104px, 9.5vw, 155px);
+  margin: 0 auto 0.3rem;
+}
+.bio-engineering h3 {
+  max-width: 11ch;
+}
+.bio-engineering p {
+  max-width: 28ch;
+}
+.bio-engineering:before {
+  inset: -1px;
+  background: radial-gradient(
+    ellipse at left top,
+    var(--bloom),
+    transparent 45%
+  );
+  border-radius: inherit;
+}
+.bio-field {
+  padding-block: clamp(18px, 1.5vw, 25px);
+  min-height: clamp(175px, 13.2vw, 210px);
+}
+.bio-icon {
+  display: block;
+  aspect-ratio: 1;
+  width: clamp(40px, 3.6vw, 58px);
+  height: auto;
+  stroke-width: 1.65;
+  filter: drop-shadow(0 2px 6px var(--bloom));
+}
+.bio-field h3 {
+  margin-top: 0.45em;
+  font-size: clamp(1.16rem, 1.55vw, 1.54rem);
+  max-width: 80%;
+}
+.bio-field p {
+  max-width: 67%;
+}
+.bio-field .about-art {
+  position: absolute;
+  inset-inline-end: 3%;
+  bottom: 8%;
+  width: 30%;
+  height: 51%;
+  object-position: center bottom;
+}
+.bio-mobile .about-art {
+  height: 57%;
+  width: 23%;
+}
+.bio-mobile p {
+  max-width: 74%;
+}
+.about-arrow {
+  position: absolute;
+  inset-inline-end: 6%;
+  top: 10%;
+  height: 30px;
+  width: 34px;
+  border-radius: 10px;
+}
+.bio-education,
+.bio-work {
+  display: flex;
+  gap: clamp(14px, 1.5vw, 25px);
+  align-items: flex-start;
+  padding-block: clamp(20px, 1.65vw, 28px);
+}
+.bio-education {
+  grid-column: span 7;
+}
+.bio-education .bio-icon {
+  flex: none;
+  width: 10%;
+}
+.bio-education p span {
+  color: var(--text-secondary);
+}
+.bio-education .about-art {
+  position: absolute;
+  inset-inline-end: 4%;
+  width: 24%;
+  height: 86%;
+  top: 7%;
+}
+.bio-education div {
+  width: 58%;
+}
+.bio-education:before {
+  bottom: -108%;
+  inset-inline-end: -9%;
+}
+.bio-work {
+  grid-column: span 5;
+  padding-inline-end: 14%;
+}
+.bio-work .bio-badge {
+  flex: none;
+  margin-top: 0.3rem;
+}
+.bio-work h3 {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  font-size: clamp(1.08rem, 1.45vw, 1.5rem);
+}
+.bio-work strong {
+  font-size: 2.35em;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  background: linear-gradient(var(--text-primary), var(--accent-to));
+  background-clip: text;
+  color: transparent;
+}
+.bio-work .about-arrow {
+  top: auto;
+  bottom: 17%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.bio-work:before {
+  bottom: -50%;
+  rotate: -43deg;
+}
+
+[dir="rtl"] #about :is(h2, h3, .about-subtitle, strong) {
+  letter-spacing: 0;
+  line-height: 1.34;
+}
+[dir="rtl"] .about-arrow svg {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .bio-card:before,
+[dir="rtl"] .about-intro:before {
+  scale: -1 1;
+  rotate: 24deg;
+}
+[dir="rtl"] .bio-engineering h3 {
+  max-width: none;
+}
+@media (min-width: 700px) {
+  [dir="rtl"] .bio-field h3 {
+    max-width: 67%;
+  }
+}
+a.bio-card:focus-visible {
+  outline: 3px solid var(--accent-from);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bio-enter {
+    from {
+      opacity: 0.84;
+      transform: translateY(9px);
+    }
+  }
+  .about-in-view .bio-card {
+    animation: bio-enter 0.5s var(--ease-out-expo) backwards;
+  }
+  .bio-card:nth-child(2n) {
+    animation-delay: 50ms;
+  }
+  .bio-card:nth-child(3n) {
+    animation-delay: 90ms;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.bio-card,
+  .about-arrow,
+  .about-art {
+    transition:
+      translate 0.35s var(--ease-out-expo),
+      rotate 0.35s,
+      transform 0.35s,
+      border-color 0.25s;
+  }
+  a.bio-card:hover {
+    translate: 0 -4px;
+    border-color: var(--accent-from);
+    rotate: 1 0 0 var(--tilt-x, 0deg);
+  }
+  a.bio-card:hover .about-art {
+    translate: 0 -5px;
+    transform: perspective(400px) rotateY(var(--tilt-y, 0deg));
+  }
+  a.bio-card:hover .about-arrow {
+    translate: 2px -2px;
+    border-color: var(--accent-from);
+  }
+  [dir="rtl"] a.bio-card:hover .about-arrow {
+    translate: -2px -2px;
+  }
+}
+@media (max-width: 1200px) {
+  #about .container-x {
+    padding-inline: 4vw;
+  }
+  .bio-field p {
+    font-size: 0.89rem;
+  }
+  .bio-field h3 {
+    max-width: 73%;
+  }
+  .bio-identity {
+    grid-template-columns: auto minmax(0, 1fr) 27%;
+  }
+}
+@media (max-width: 1023px) {
+  .about-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bio-card {
+    grid-column: span 1;
+  }
+  .bio-identity {
+    grid-column: 1/-1;
+  }
+  .bio-engineering {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+  }
+  .bio-engineering .about-art {
+    width: 32%;
+  }
+  .bio-education .bio-icon,
+  .bio-work .bio-badge {
+    display: none;
+  }
+  .bio-education div {
+    width: 72%;
+  }
+  .bio-education .about-art {
+    width: 25%;
+    inset-inline-end: 2%;
+  }
+  .bio-work {
+    align-items: center;
+    padding-inline-end: 22%;
+  }
+}
+@media (max-width: 699px) {
+  /* Skip distant rows until scroll or focus releases the initial layout. */
+  .defer-layout .bio-card {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 90px;
+  }
+  .defer-layout .bio-identity {
+    contain-intrinsic-block-size: auto 235px;
+  }
+  #about {
+    --inset: clamp(15px, 4.6vw, 24px);
+    padding-block: 24px 40px;
+  }
+  #about .container-x {
+    padding-inline: 5vw;
+  }
+  .about-intro {
+    margin-bottom: 19px;
+    padding-inline-start: 0;
+  }
+  .about-label {
+    font-size: 0.8rem;
+  }
+  .about-intro h2 {
+    font-size: clamp(1.85rem, 8.6vw, 2.8rem);
+  }
+  .about-subtitle {
+    font-size: clamp(1.2rem, 5.6vw, 1.65rem);
+    line-height: 1.18;
+    margin-top: 0.3em;
+  }
+  .about-summary {
+    font-size: 0.92rem;
+  }
+  .about-intro:before {
+    width: 70%;
+    inset-inline-end: -26%;
+    top: 6%;
+  }
+  .about-cards {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .bio-card {
+    border-radius: 20px;
+    gap: 12px;
+    padding: var(--inset);
+  }
+  .bio-card h3,
+  .bio-identity h3 {
+    font-size: clamp(1.1rem, 4.9vw, 1.35rem);
+    margin: 0;
+    max-width: none;
+  }
+  .bio-card p,
+  .bio-identity p {
+    font-size: clamp(0.87rem, 3.7vw, 1rem);
+    line-height: 1.45;
+    max-width: none;
+    margin-top: 0.42em;
+  }
+  .bio-identity {
+    grid-template-columns: auto 1fr 29%;
+    align-items: center;
+    row-gap: 6px;
+  }
+  .bio-identity .bio-badge {
+    grid-row: 1;
+    width: 38px;
+  }
+  .bio-identity p {
+    grid-column: 1/3;
+    margin-top: 0;
+  }
+  .bio-identity .about-art {
+    grid-row: 1/3;
+  }
+  .bio-identity ul {
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .bio-identity li {
+    padding: 0.42em 0.46em;
+    font-size: 0.69rem;
+    gap: 0.24em;
+  }
+  .bio-identity li > * {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .bio-engineering {
+    flex-direction: row;
+  }
+  .bio-engineering .about-art,
+  .bio-field .about-art {
+    width: 21%;
+    height: 84px;
+    margin: 0;
+    flex: none;
+    object-position: center;
+    position: static;
+  }
+  .bio-field {
+    display: grid;
+    grid-template-columns: 21% 1fr;
+    min-height: auto;
+    column-gap: 12px;
+    row-gap: 0;
+    padding-inline-end: 12%;
+  }
+  .bio-field .bio-icon {
+    display: none;
+  }
+  .bio-field h3 {
+    align-self: end;
+  }
+  .bio-field .about-art {
+    grid-area: 1/1/3/2;
+    width: 100%;
+    align-self: center;
+  }
+  .about-arrow {
+    inset-inline-end: 3%;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+  .bio-education .bio-icon,
+  .bio-work .bio-badge {
+    display: block;
+    width: 38px;
+  }
+  .bio-education div {
+    width: 61%;
+  }
+  .bio-education .about-art {
+    width: 23%;
+  }
+  .bio-work {
+    align-items: flex-start;
+    padding-inline-end: 18%;
+  }
+  .bio-work .bio-badge {
+    display: grid;
+    place-items: center;
+  }
+  .bio-work strong {
+    font-size: 2rem;
+  }
+  .bio-work .about-arrow {
+    height: 35px;
+    width: 35px;
+    inset-inline-end: 4%;
+  }
+}
+@media (max-width: 374px) {
+  .bio-identity .about-art {
+    grid-row: 1;
+    height: 56px;
+  }
+  .bio-identity p {
+    grid-column: 1/-1;
+  }
+  .bio-field {
+    padding-inline-end: 15%;
+  }
+  .bio-education .bio-icon,
+  .bio-work .bio-badge {
+    display: none;
+  }
+  .bio-education div {
+    width: 73%;
+  }
+}

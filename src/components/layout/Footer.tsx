@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { markTranslatedRegionReady } from "@/i18n/localTranslation";
 import { personal } from "@/data/personal";
 import { socialLinks } from "@/data/social";
 import { Reveal } from "@/components/animation/Reveal";
@@ -5,6 +7,7 @@ import { SocialIcon } from "@/components/social/SocialIcon";
 
 /** Minimal footer — identity, real links, dynamic year. */
 export function Footer() {
+  useEffect(() => markTranslatedRegionReady("footer"), []);
   const year = new Date().getFullYear();
 
   return (
@@ -17,9 +20,7 @@ export function Footer() {
                 {personal.name}
               </p>
               <p className="label-mono mt-4 leading-loose">
-                Full-Stack Developer
-                <span className="text-gradient mx-2">×</span>
-                UI/UX Designer
+                Software Engineer · Web, Mobile & Product Design
               </p>
             </div>
 
@@ -54,9 +55,12 @@ export function Footer() {
         <hr className="divider my-10" />
 
         <div className="flex flex-col gap-3 text-sm text-[var(--text-muted)] md:flex-row md:items-center md:justify-between">
-          <p>© {year} {personal.name}. All rights reserved.</p>
+          <p>
+            © {year} {personal.name}. All rights reserved.
+          </p>
           <p className="font-mono text-[0.72rem] tracking-[0.14em] uppercase">
-            Designed <span className="text-gradient">×</span> Built by {personal.firstName}
+            Designed <span className="text-gradient">×</span> Built by{" "}
+            {personal.firstName}
           </p>
         </div>
       </div>

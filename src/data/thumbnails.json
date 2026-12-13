@@ -1,0 +1,102 @@
+{
+  "/projects/al-thawra-website.png": {
+    "width": 1080,
+    "height": 1350,
+    "srcSet": "/thumbs/al-thawra-website-1280.webp 1080w, /thumbs/al-thawra-website-640.webp 640w"
+  },
+  "/projects/awsali-hero.png": {
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/thumbs/awsali-hero-1280.webp 1280w, /thumbs/awsali-hero-640.webp 640w"
+  },
+  "/projects/bakery-website.png": {
+    "width": 1080,
+    "height": 1350,
+    "srcSet": "/thumbs/bakery-website-1280.webp 1080w, /thumbs/bakery-website-640.webp 640w"
+  },
+  "/projects/call99.png": {
+    "width": 1280,
+    "height": 619,
+    "srcSet": "/thumbs/call99-1280.webp 1280w, /thumbs/call99-640.webp 640w"
+  },
+  "/projects/captain-dashboard.png": {
+    "width": 1280,
+    "height": 800,
+    "srcSet": "/thumbs/captain-dashboard-1280.webp 1280w, /thumbs/captain-dashboard-640.webp 640w"
+  },
+  "/projects/car-shop.png": {
+    "width": 1080,
+    "height": 1350,
+    "srcSet": "/thumbs/car-shop-1280.webp 1080w, /thumbs/car-shop-640.webp 640w"
+  },
+  "/projects/eltamalawy-fullpage.png": {
+    "width": 1204,
+    "height": 1306,
+    "srcSet": "/thumbs/eltamalawy-fullpage-1280.webp 1204w, /thumbs/eltamalawy-fullpage-640.webp 640w"
+  },
+  "/projects/engaz-dashboard.png": {
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/thumbs/engaz-dashboard-1280.webp 1280w, /thumbs/engaz-dashboard-640.webp 640w"
+  },
+  "/projects/exmpex-academy.png": {
+    "width": 1080,
+    "height": 1350,
+    "srcSet": "/thumbs/exmpex-academy-1280.webp 1080w, /thumbs/exmpex-academy-640.webp 640w"
+  },
+  "/projects/genzo-education-platform.png": {
+    "width": 1280,
+    "height": 619,
+    "srcSet": "/thumbs/genzo-education-platform-1280.webp 1280w, /thumbs/genzo-education-platform-640.webp 640w"
+  },
+  "/projects/kfs-education-platform.png": {
+    "width": 1280,
+    "height": 622,
+    "srcSet": "/thumbs/kfs-education-platform-1280.webp 1280w, /thumbs/kfs-education-platform-640.webp 640w"
+  },
+  "/projects/movie-app.png": {
+    "width": 1080,
+    "height": 1350,
+    "srcSet": "/thumbs/movie-app-1280.webp 1080w, /thumbs/movie-app-640.webp 640w"
+  },
+  "/projects/penta-k-cafes-management.png": {
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/thumbs/penta-k-cafes-management-1280.webp 1280w, /thumbs/penta-k-cafes-management-640.webp 640w"
+  },
+  "/projects/penta-k-homepage.png": {
+    "width": 1280,
+    "height": 960,
+    "srcSet": "/thumbs/penta-k-homepage-1280.webp 1280w, /thumbs/penta-k-homepage-640.webp 640w"
+  },
+  "/projects/phalastine-website.png": {
+    "width": 1080,
+    "height": 1350,
+    "srcSet": "/thumbs/phalastine-website-1280.webp 1080w, /thumbs/phalastine-website-640.webp 640w"
+  },
+  "/projects/rakan-website.png": {
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/thumbs/rakan-website-1280.webp 1280w, /thumbs/rakan-website-640.webp 640w"
+  },
+  "/projects/royal-motors-3d.png": {
+    "width": 1280,
+    "height": 511,
+    "srcSet": "/thumbs/royal-motors-3d-1280.webp 1280w, /thumbs/royal-motors-3d-640.webp 640w"
+  },
+  "/projects/souvenir-academy.png": {
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/thumbs/souvenir-academy-1280.webp 1280w, /thumbs/souvenir-academy-640.webp 640w"
+  },
+  "/projects/szissor-app.png": {
+    "width": 1240,
+    "height": 698,
+    "srcSet": "/thumbs/szissor-app-1280.webp 1240w, /thumbs/szissor-app-640.webp 640w"
+  },
+  "/projects/unismart-mobile.png": {
+    "width": 1280,
+    "height": 720,
+    "srcSet": "/thumbs/unismart-mobile-1280.webp 1280w, /thumbs/unismart-mobile-640.webp 640w"
+  }
+}

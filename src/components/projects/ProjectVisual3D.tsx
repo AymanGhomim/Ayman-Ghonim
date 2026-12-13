@@ -1,3 +1,4 @@
+import thumbnails from "@/data/thumbnails.json";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -22,6 +23,7 @@ interface ProjectVisual3DProps {
 }
 
 export function ProjectVisual3D({ project, priority, initialDirection, interactive = true, laptopMockup = false }: ProjectVisual3DProps) {
+  const thumbnail = thumbnails[project.image as keyof typeof thumbnails];
   const reducedMotion = useReducedMotion();
   const [dragging, setDragging] = useState(false);
   const origin = useRef<DragOrigin | null>(null);
@@ -100,6 +102,9 @@ export function ProjectVisual3D({ project, priority, initialDirection, interacti
           <div className="project-showcase-visual">
             <img
               src={project.image}
+              {...thumbnail}
+              sizes={thumbnail ? "(max-width: 768px) 92vw, (max-width: 1400px) 42vw, 590px" : undefined}
+              decoding="async"
               alt={`${project.title} — project screenshot`}
               loading={priority ? "eager" : "lazy"}
               draggable={false}
