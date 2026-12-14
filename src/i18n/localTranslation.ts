@@ -250,6 +250,7 @@ const translations: Record<string, string> = {
   "A second branded experience of the same multi-role e-learning platform, redesigned for Genzo with a fresh visual identity while supporting students, teachers and administrators across courses, exams, subscriptions, payments, messaging and notifications.": "نسخة أخرى بهوية مختلفة من نفس منصة التعليم الإلكتروني متعددة الأدوار، أُعيد تصميمها باسم جنزو لدعم الطلاب والمدرسين والإدارة في الكورسات والاختبارات والاشتراكات والمدفوعات والرسائل والإشعارات.",
   "A full-featured bilingual e-learning platform for Kafr El Sheikh Higher Education, bringing students, teachers and administrators together to manage courses, lessons, exams, subscriptions, payments, messages and notifications in one organized experience.": "منصة تعليم إلكتروني ثنائية اللغة ومتكاملة للتعليم العالي بكفر الشيخ، تجمع الطلاب والمدرسين والإدارة لإدارة الكورسات والدروس والاختبارات والاشتراكات والمدفوعات والرسائل والإشعارات في تجربة منظمة.",
   Certificates: "الشهادات",
+  Education: "التعليم",
   "Proof of the work behind the work.": "دليل على العمل والخبرة التي تقف وراءه.",
   "A selection of certificates and training achievements collected along the way.": "مجموعة من الشهادات والإنجازات التدريبية التي حصلت عليها خلال رحلتي.",
   "View certificate": "عرض الشهادة",
@@ -357,6 +358,11 @@ function translateText(value: string, language: SiteLanguage) {
     .reduce((result, [english, arabic]) => result.split(english).join(arabic), value);
 }
 
+/** Localize project data that is rendered by React after the document pass. */
+export function translateLocalText(value: string, language: SiteLanguage) {
+  return translateText(value, language);
+}
+
 export function subscribeLanguage(listener: () => void) {
   document.addEventListener("portfolio:language", listener);
   return () => document.removeEventListener("portfolio:language", listener);
@@ -370,6 +376,9 @@ export function applyLocalLanguage(language: SiteLanguage) {
   const changed = language !== currentLanguage();
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll<HTMLElement>("[data-localized]").forEach((root) => {
+    root.dir = language === "ar" ? "rtl" : "ltr";
+  });
 
   if (changed) document.dispatchEvent(new Event("portfolio:language"));
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

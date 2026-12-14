@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type MouseEvent } from "react";
+import { useEffect, useRef, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useFinePointer } from "@/hooks/useMediaQuery";
 
@@ -18,33 +18,47 @@ export function Magnetic({
   className,
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLSpanElement>(null);
+  const frame = useRef<number | undefined>(undefined);
   const reduced = useReducedMotion();
   const fine = useFinePointer();
+
+  useEffect(() => () => {
+    if (frame.current !== undefined) cancelAnimationFrame(frame.current);
+  }, []);
 
   if (reduced || !fine) {
     return <div className={className}>{children}</div>;
   }
 
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) * strength;
-    const y = (e.clientY - rect.top - rect.height / 2) * strength;
-    el.style.transform = "translate(" + x + "px," + y + "px)";
+  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const outer = ref.current;
+    const inner = contentRef.current;
+    if (!outer || !inner) return;
+    const rect = outer.getBoundingClientRect();
+    let x = (e.clientX - rect.left - rect.width / 2) * strength;
+    let y = (e.clientY - rect.top - rect.height / 2) * strength;
+    const distance = Math.hypot(x, y);
+    if (distance > 4) { x *= 4 / distance; y *= 4 / distance; }
+    if (frame.current !== undefined) cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      inner.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
   };
   const onLeave = () => {
-    if (ref.current) ref.current.style.transform = "";
+    if (frame.current !== undefined) cancelAnimationFrame(frame.current);
+    frame.current = undefined;
+    if (contentRef.current) contentRef.current.style.transform = "";
   };
   return (
     <div
       ref={ref}
       className={className}
-      style={{ transition: "transform .25s ease-out", display: "inline-block" }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
     >
-      {children}
+      <span ref={contentRef} style={{ transition: "transform var(--motion-duration-micro, 180ms) var(--motion-ease, cubic-bezier(.22,1,.36,1))", display: "inline-block" }}>{children}</span>
     </div>
   );
 }

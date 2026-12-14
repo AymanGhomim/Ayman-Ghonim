@@ -6,9 +6,10 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left"
+      ref={progress}
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 h-[2px] origin-left"
       style={{
-        transform: `scaleX(${progress})`,
+        transform: "scaleX(var(--scroll-progress, 0))",
         background: "linear-gradient(90deg, var(--accent-from), var(--accent-to))",
       }}
     />

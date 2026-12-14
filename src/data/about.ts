@@ -1,8 +1,7 @@
 import { personal } from "./personal";
-import { education } from "./education";
+import { academicEducation } from "./education";
 import type { SiteLanguage } from "@/i18n/localTranslation";
 
-const degree = education.find((item) => item.id === "fci-tanta")!;
 
 const en = {
   number: "02",
@@ -25,7 +24,7 @@ const en = {
   education: "Education",
   degree: "Bachelor's Degree",
   faculty: "Faculty of Computers and Information",
-  university: degree.institution,
+  university: academicEducation.institution.en,
   projects: "Selected Projects",
   collection: "A collection of web and mobile applications I've built.",
 };

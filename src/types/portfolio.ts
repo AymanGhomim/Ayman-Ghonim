@@ -31,6 +31,7 @@ export interface PortfolioProject {
   secondaryBehanceLabel?: string;
   figmaUrl?: string;
   featured?: boolean;
+  visibility?: "public" | "private";
   /* Future case-study fields — render only when provided */
   challenge?: string;
   solution?: string;
@@ -53,16 +54,6 @@ export interface ExperienceItem {
   technologies?: string[];
 }
 
-export interface EducationItem {
-  id: string;
-  institution: string;
-  title: string;
-  period?: string;
-  description?: string;
-  details?: string[];
-  topics?: string[];
-}
-
 export interface ServiceItem {
   id: string;
   title: string;
@@ -76,18 +67,4 @@ export interface SocialLink {
   label: string;
   url: string;
   handle?: string;
-}
-
-export interface ProcessStep {
-  id: string;
-  title: string;
-  description: string;
-}
-
-export interface ProcessStage {
-  id: string;
-  title: string;
-  stepIds: string[];
-  statement: string;
-  railLabel: string;
 }

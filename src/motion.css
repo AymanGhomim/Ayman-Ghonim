@@ -1,0 +1,73 @@
+/* Shared motion language. Decorative effects only move transform and opacity. */
+:root {
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-duration-instant: 120ms;
+  --motion-duration-micro: 180ms;
+  --motion-duration-card: 300ms;
+  --motion-duration-reveal: 520ms;
+  --motion-distance: 12px;
+  --ease-out-expo: var(--motion-ease);
+  --duration-fast: var(--motion-duration-micro);
+  --duration-med: var(--motion-duration-card);
+}
+
+@keyframes portfolio-rise-in {
+  from { opacity: .35; transform: translate3d(0, var(--motion-distance), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .education-development.motion-ready .education-timeline-item,
+  .services-section.motion-ready .service-bento-item,
+  .contact-section.motion-ready .contact-channel,
+  .contact-section.motion-ready .contact-form {
+    animation: portfolio-rise-in var(--motion-duration-reveal) var(--motion-ease) both;
+  }
+  .site-footer.motion-ready .footer-panel { animation: portfolio-rise-in var(--motion-duration-reveal) var(--motion-ease) both; }
+  .education-development.motion-ready .education-timeline-item:nth-of-type(2),
+  .services-section.motion-ready .service-bento-item:nth-child(2),
+  .contact-section.motion-ready .contact-channel:nth-child(2) { animation-delay: 55ms; }
+  .education-development.motion-ready .education-timeline-item:nth-of-type(3),
+  .services-section.motion-ready .service-bento-item:nth-child(3),
+  .contact-section.motion-ready .contact-channel:nth-child(3) { animation-delay: 100ms; }
+  .education-development.motion-ready .education-timeline-item:nth-of-type(4),
+  .services-section.motion-ready .service-bento-item:nth-child(4),
+  .contact-section.motion-ready .contact-channel:nth-child(4) { animation-delay: 145ms; }
+  .services-section.motion-ready .service-bento-item:nth-child(5),
+  .services-section.motion-ready .service-bento-item:nth-child(6) { animation-delay: 190ms; }
+  .services-section.motion-ready .service-bento-item:nth-child(7) { animation-delay: 235ms; }
+  .services-section.motion-active .services-intro-art img,
+  .contact-section.motion-active .contact-art-frame img,
+  .education-development.motion-active .education-art-frame img {
+    animation: portfolio-art-float 5s ease-in-out infinite alternate;
+  }
+
+  :where(button, [role="button"], a).motion-interactive {
+    transition: transform var(--motion-duration-micro) var(--motion-ease), filter var(--motion-duration-micro) ease;
+  }
+  :where(button, [role="button"], a).motion-interactive:active { transform: scale(.975); }
+  .service-bento-card, .contact-channel, .project-gallery-card,
+  .featured-project, .footer-socials a, .footer-navigation a,
+  .footer-back-top, .projects-explore-button {
+    transition-timing-function: var(--motion-ease);
+  }
+}
+
+/* Browser-native SPA transitions are progressive enhancement. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--motion-ease); }
+::view-transition-old(root) { animation-name: portfolio-view-out; }
+::view-transition-new(root) { animation-name: portfolio-view-in; }
+@keyframes portfolio-view-out { to { opacity: 0; transform: translateY(-4px); } }
+@keyframes portfolio-view-in { from { opacity: 0; transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 1ms !important; }
+  .education-development.motion-ready .education-timeline-item,
+  .services-section.motion-ready .service-bento-item,
+  .contact-section.motion-ready .contact-channel,
+  .contact-section.motion-ready .contact-form { animation: none !important; }
+  .site-footer.motion-ready .footer-panel { animation: none !important; }
+}
+
+@keyframes portfolio-art-float { to { transform: translate3d(0, -5px, 0); } }

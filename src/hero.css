@@ -385,7 +385,7 @@ header.fixed > nav {
   max-width: 1500px;
 }
 .hero-light {
-  animation: breathe 8s ease-in-out alternate infinite;
+  animation: breathe 5s ease-in-out alternate infinite;
 }
 @keyframes breathe {
   to {

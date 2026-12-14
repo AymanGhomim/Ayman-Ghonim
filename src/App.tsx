@@ -15,13 +15,7 @@ function whenNeeded(selector: string) {
   if (!target || location.hash || !("IntersectionObserver" in window))
     return Promise.resolve();
   return new Promise<void>((resolve) => {
-    const events = [
-      "keydown",
-      "pointerdown",
-      "focusin",
-      "hashchange",
-      "scroll",
-    ];
+    const events = ["keydown", "pointerdown", "focusin", "hashchange"];
     const start = () => {
       observer.disconnect();
       for (const event of events) window.removeEventListener(event, start);
@@ -31,7 +25,7 @@ function whenNeeded(selector: string) {
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) start();
       },
-      { rootMargin: "120px" },
+      { rootMargin: "0px" },
     );
     observer.observe(target);
     for (const event of events)
@@ -48,6 +42,9 @@ const Footer = lazy(async () => {
 });
 const ProjectDetail = lazy(() =>
   import("./pages/ProjectDetail").then((m) => ({ default: m.ProjectDetail })),
+);
+const ProjectsArchivePage = lazy(() =>
+  import("./pages/ProjectsArchivePage").then((m) => ({ default: m.ProjectsArchivePage })),
 );
 
 function PointerEffects() {
@@ -77,9 +74,13 @@ function PointerEffects() {
 export default function App({
   sections,
   footer,
+  projectsArchive,
+  projectDetail,
 }: {
   sections?: ReactNode;
   footer?: ReactNode;
+  projectsArchive?: ReactNode;
+  projectDetail?: ReactNode;
 }) {
   return (
     <div className="bg-noise relative min-h-screen">
@@ -98,10 +99,16 @@ export default function App({
             }
           />
           <Route
+            path="/projects"
+            element={
+              <Suspense>{projectsArchive ?? <ProjectsArchivePage />}</Suspense>
+            }
+          />
+          <Route
             path="/projects/:projectId"
             element={
               <Suspense>
-                <ProjectDetail />
+                {projectDetail ?? <ProjectDetail />}
               </Suspense>
             }
           />

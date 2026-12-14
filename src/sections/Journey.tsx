@@ -1,46 +1,91 @@
-import { experience } from "@/data/experience";
-import { education } from "@/data/education";
-import { ExperienceItem } from "@/components/experience/ExperienceItem";
-import { EducationItem } from "@/components/education/EducationItem";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CareerEntryCard } from "@/components/experience/CareerEntryCard";
+import { CareerHeader } from "@/components/experience/CareerHeader";
+import { CareerRoadmap } from "@/components/experience/CareerRoadmap";
+import { careerEntries, type CareerId } from "@/data/careerJourney";
+import { currentLanguage, subscribeLanguage } from "@/i18n/localTranslation";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/** Experience — editorial career history, fully data-driven. */
 export function Experience() {
-  if (!experience.length) return null;
-
-  return (
-    <section id="experience" className="section-y relative">
-      <div className="container-x">
-        <SectionHeader index="04" label="Experience" title="Where I’ve been building." />
-
-        <div className="experience-editorial">
-          {experience.map((item, index) => (
-            <ExperienceItem key={item.id} item={item} index={index} />
-          ))}
-        </div>
-      </div>
-    </section>
+  const lang = useSyncExternalStore(
+    subscribeLanguage,
+    currentLanguage,
+    () => "en" as const,
   );
-}
+  const section = useRef<HTMLElement>(null);
+  const [artworkReady, setArtworkReady] = useState(false);
+  const [active, setActive] = useState<CareerId>("freelance");
+  const [expanded, setExpanded] = useState<CareerId>();
+  const reducedMotion = useReducedMotion();
 
-/** Education & training — structured editorial learning archive. */
-export function Education() {
-  if (!education.length) return null;
+  useEffect(() => {
+    const element = section.current!;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        element.classList.toggle("career-in-view", entry.isIntersecting);
+        if (entry.isIntersecting) setArtworkReady(true);
+      },
+      { rootMargin: "140px" },
+    );
+    observer.observe(element);
+
+    const syncVisibility = () =>
+      element.classList.toggle(
+        "career-motion-running",
+        !document.hidden && element.classList.contains("career-in-view"),
+      );
+    document.addEventListener("visibilitychange", syncVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
+  }, []);
+
+  function open(id: CareerId) {
+    setActive(id);
+    setExpanded(id);
+    requestAnimationFrame(() =>
+      document.getElementById(`career-entry-${id}`)?.scrollIntoView({
+        block: "nearest",
+        behavior: reducedMotion ? "instant" : "smooth",
+      }),
+    );
+  }
 
   return (
-    <section id="education" className="education-section section-y relative pt-0">
-      <div className="container-x">
-        <SectionHeader
-          index="05"
-          label="Education & Training"
-          title="Learning, structured and continuous."
-        />
-
-        <div className="education-archive">
-          {education.map((item, index) => (
-            <EducationItem key={item.id} item={item} index={index} />
+    <section
+      ref={section}
+      id="experience"
+      className="career-section"
+      aria-labelledby="career-title"
+      data-localized=""
+    >
+      <div className="container-x career-container">
+        <CareerHeader lang={lang} artworkReady={artworkReady} />
+        <CareerRoadmap
+          lang={lang}
+          artworkReady={artworkReady}
+          active={active}
+          expanded={expanded}
+          onSelect={setActive}
+          onOpen={open}
+        >
+          {careerEntries.map((entry) => (
+            <CareerEntryCard
+              key={entry.id}
+              entry={entry}
+              lang={lang}
+              artworkReady={artworkReady}
+              active={active === entry.id}
+              expanded={expanded === entry.id}
+              onActive={setActive}
+              onToggle={(id) => {
+                setActive(id);
+                setExpanded((current) => (current === id ? undefined : id));
+              }}
+            />
           ))}
-        </div>
+        </CareerRoadmap>
       </div>
     </section>
   );

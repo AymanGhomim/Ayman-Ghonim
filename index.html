@@ -14,16 +14,20 @@
     />
     <meta name="author" content="Ayman Ghonim" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://aymanghonim.vercel.app/" />
     <meta name="theme-color" content="#08090D" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aymanghonim.vercel.app/" />
     <meta property="og:title" content="Ayman Ghonim — Software Engineer" />
     <meta
       property="og:description"
       content="Ayman Ghonim is a Software Engineer building scalable web and mobile applications and intuitive digital products."
     />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://aymanghonim.vercel.app/portrait.png" />
+    <meta property="og:image:alt" content="Ayman Ghonim, Software Engineer" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
@@ -32,6 +36,7 @@
       name="twitter:description"
       content="A Software Engineer building scalable web and mobile applications and intuitive digital products."
     />
+    <meta name="twitter:image" content="https://aymanghonim.vercel.app/portrait.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="font" href="/fonts/space-grotesk.woff2" type="font/woff2" crossorigin />
@@ -59,7 +64,7 @@
   </head>
   <body>
     <script>
-      if (location.pathname !== "/") document.documentElement.classList.add("detail-entry")
+      if (location.pathname !== "/" && location.pathname !== "/projects") document.documentElement.classList.add("detail-entry")
       else if (!location.hash) {
         const root = document.documentElement
         root.classList.add("defer-layout")

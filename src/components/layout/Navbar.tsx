@@ -17,7 +17,9 @@ function savedLanguage(): SiteLanguage {
 const NAV_ITEMS = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
+  { label: "Expertise", href: "#expertise" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Projects", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "Contact", href: "#contact" },
@@ -59,7 +61,10 @@ export function Navbar() {
   }, [language, open, location.pathname]);
   const toggleTheme = () => setLightMode(!lightMode);
   const homeHref = (href: string) =>
-    location.pathname === "/" ? href : `/${href}`;
+    href === "#work"
+      ? location.pathname === "/" ? href : "/projects"
+      : location.pathname === "/" ? href : `/${href}`;
+  const isProjectsActive = location.pathname === "/projects" || location.pathname.startsWith("/projects/");
 
   useEffect(() => {
     if (choice === undefined) return;
@@ -74,7 +79,10 @@ export function Navbar() {
   }, [choice, lightMode]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const next = window.scrollY > 24;
+      setScrolled((current) => (current === next ? current : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -169,10 +177,9 @@ export function Navbar() {
               <li key={item.href}>
                 <a
                   href={homeHref(item.href)}
-                  className={`nav-link font-display text-sm transition-colors hover:text-[var(--text-primary)] ${location.pathname === "/" && activeSection === item.href.slice(1) ? "active" : ""}`}
+                  className={`nav-link font-display text-sm transition-colors hover:text-[var(--text-primary)] ${(item.href === "#work" ? isProjectsActive : location.pathname === "/" && activeSection === item.href.slice(1)) ? "active" : ""}`}
                   aria-current={
-                    location.pathname === "/" &&
-                    activeSection === item.href.slice(1)
+                    item.href === "#work" ? isProjectsActive : location.pathname === "/" && activeSection === item.href.slice(1)
                       ? "location"
                       : undefined
                   }
@@ -246,8 +253,6 @@ export function Navbar() {
           <ul className="flex flex-col gap-2">
             {[
               ...NAV_ITEMS,
-              { label: "Expertise", href: "#expertise" },
-              { label: "Certificates", href: "#certificates" },
             ].map((item, i) => (
               <li key={item.href}>
                 <a
@@ -259,8 +264,7 @@ export function Navbar() {
                       ?.focus();
                   }}
                   aria-current={
-                    location.pathname === "/" &&
-                    activeSection === item.href.slice(1)
+                    item.href === "#work" ? isProjectsActive : location.pathname === "/" && activeSection === item.href.slice(1)
                       ? "location"
                       : undefined
                   }
