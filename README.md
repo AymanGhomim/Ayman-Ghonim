@@ -38,7 +38,7 @@ The build creates `dist/`, including prerendered homepage, project archive, and 
 - `src/data/projectShowcase.ts` — featured projects and archive presentation metadata.
 - `src/data/experience.ts` and `src/data/careerJourney.ts` — professional history.
 - `src/data/education.ts` — education, combined SEE Academy training, and certificate references.
-- `src/data/services.ts` and `src/data/serviceCatalog.ts` — service content.
+- `src/data/serviceCatalog.ts` — service content.
 - `src/data/personal.ts` and `src/data/social.ts` — public profile and contact configuration.
 - `public/` — static artwork, fonts, project screenshots, CV, and certificate documents.
 

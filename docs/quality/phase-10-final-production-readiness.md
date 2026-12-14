@@ -22,6 +22,7 @@ The local production build, route prerendering, lint, and 79 existing regression
 - Added Vercel response headers: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN`, and a restrictive `Permissions-Policy`. No CSP was enabled because the app uses inline bootstrapping/styles and same-origin certificate viewing; a CSP needs browser validation before activation.
 - Made `noopener noreferrer` explicit on case-study links opened in a new tab.
 - Updated the lockfile with compatible advisory fixes and removed unused direct Three.js dependencies. No forced major upgrades were used.
+- Follow-up project cleanup removed the unused generated shadcn component set, obsolete experience/service components, dead service data/helpers, and unused project images. Matching UI libraries and animation plugins were removed from the manifest/lockfile; the remaining source import graph has no unreachable application modules.
 
 ## Verification results
 
@@ -30,8 +31,9 @@ The local production build, route prerendering, lint, and 79 existing regression
 | `npm ci` | Passed; 490 packages installed, npm reported 0 vulnerabilities. npm warned that the esbuild install script is not on the local allow-scripts list; the subsequent production build succeeded. |
 | `npm audit` | 0 low/moderate/high/critical advisories in the updated lockfile. This does not prove application security. |
 | `npm run lint` | Passed after final metadata/link edits. |
-| `npm test` | 79 passed, 0 failed, 0 skipped after final source edits. Browser coverage uses the existing Chromium-based production route suite. |
-| `npm run build` | Passed after final source edits with Vite 7.3.8; 2,179 modules transformed. Existing warning: `projects.ts` is both dynamically and statically imported, so its dynamic import does not create a separate chunk. |
+| `npm test` | 79 passed, 0 failed, 0 skipped before the follow-up file cleanup; not rerun after deleting unused modules. |
+| `npm run build` | Passed after cleanup with Vite 7.3.8; 2,179 modules transformed. Existing warning: `projects.ts` is both dynamically and statically imported, so its dynamic import does not create a separate chunk. |
+| `npm audit --omit=dev` | 0 reported vulnerabilities after pruning unused dependencies. |
 | Local route smoke check | HTTP 200 for `/`, `/projects`, `/projects/`, representative Awsali/CALL99/Genzo/Royal Motors routes, `/sitemap.xml`, and `/robots.txt`. |
 | Prerender/SEO output | 20 detail documents inspected; all had title, canonical, and Open Graph image metadata. Sitemap count: 22. |
 | `git diff --check` | Passed; Git emitted expected LF-to-CRLF working-copy notices. |
@@ -40,19 +42,19 @@ Latest production build sizes (raw / gzip):
 
 | Asset | Raw | Gzip |
 | --- | ---: | ---: |
-| Main HTML | 247.71 KB | 44.34 KB |
-| Main CSS | 133.59 KB | 26.90 KB |
+| Main HTML | 246.86 KB | 44.10 KB |
+| Main CSS | 132.74 KB | 26.67 KB |
 | Initial app JS | 80.04 KB | 23.94 KB |
 | Deferred sections JS | 80.41 KB | 23.34 KB |
 | React vendor | 232.21 KB | 74.54 KB |
 | Animation vendor | 125.06 KB | 40.91 KB |
 
-Compared with the Phase 09 final build, the initial app and deferred section bundles are effectively unchanged; React vendor increased from 230.81 KB to 232.21 KB raw after compatible package updates. Asset/image transfer totals and Brotli sizes were not measured in this phase.
+The follow-up cleanup reduced main HTML by 0.85 KB raw (0.24 KB gzip) and main CSS by 0.85 KB raw (0.23 KB gzip) relative to the pre-cleanup Phase 10 build; JS chunk sizes are unchanged. Compared with the Phase 09 final build, React vendor increased from 230.81 KB to 232.21 KB raw after compatible package updates. Asset/image transfer totals and Brotli sizes were not measured in this phase.
 
 ## Security and live deployment findings
 
 - No secret-pattern matches were found in the application/config files that were scanned. This is a targeted text scan, not a complete secret-history audit. Public contact details, certificate files, and screenshots remain intentionally public assets.
-- The only `dangerouslySetInnerHTML` use is the existing chart utility’s generated style block; no application reference to that utility was found. It was not removed because it remains a reusable typed component.
+- The unused chart utility was removed during cleanup; the remaining application source contains no `dangerouslySetInnerHTML` use.
 - Local `vercel.json` now defines four response headers. The public deployment has not received these changes.
 - Read-only checks of `https://aymanghonim.vercel.app` returned: `/` 200, `/projects` 404, `/sitemap.xml` 404, `/robots.txt` 200 but without a sitemap declaration. The root response also lacked all five checked headers (CSP, Referrer-Policy, X-Content-Type-Options, X-Frame-Options, Permissions-Policy).
 - Release is blocked until the owner reviews and deploys the accumulated changes, then verifies archive/detail routes, sitemap, robots, and response headers on the live domain. No deployment was performed here.

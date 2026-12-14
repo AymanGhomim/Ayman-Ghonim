@@ -54,14 +54,6 @@ export interface ExperienceItem {
   technologies?: string[];
 }
 
-export interface ServiceItem {
-  id: string;
-  title: string;
-  description?: string;
-  details?: string[];
-  preview?: "design" | "development" | "design-code" | "integration" | "refinement";
-}
-
 export interface SocialLink {
   id: string;
   label: string;
